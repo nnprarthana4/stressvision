@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Emotion & Stress Detection System</title>
+  <meta name="description"
+    content="Real-time AI-based emotion and stress detection using facial expressions with interactive anti-gravity physics mode." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ==================== PRIVACY CONSENT POPUP ==================== -->
+  <div id="consent-overlay" class="consent-overlay">
+    <div class="consent-box glass-card">
+      <div class="consent-icon">🔒</div>
+      <h2>Privacy & Camera Consent</h2>
+      <p>This application uses your <strong>webcam</strong> to analyze facial expressions in real time.</p>
+      <ul class="consent-list">
+        <li>✅ All processing happens locally in your browser</li>
+        <li>✅ No images or videos are uploaded or stored</li>
+        <li>✅ No personal data is collected</li>
+        <li>✅ Ethical AI System – privacy first</li>
+      </ul>
+      <div class="ethics-badge">
+        <span>🛡️</span> No data is stored – Ethical AI System
+      </div>
+      <div class="consent-buttons">
+        <button id="consent-accept" class="btn btn-primary">I Agree – Start Camera</button>
+        <button id="consent-decline" class="btn btn-ghost">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PARTICLE BACKGROUND ==================== -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ==================== MAIN APP ==================== -->
+  <div id="app-container">
+
+    <!-- Header -->
+    <header class="app-header" id="header-card">
+      <div class="header-inner">
+        <div class="header-badge">🧠 AI Powered</div>
+        <h1 class="app-title">AI-Based Emotion &amp; Stress Detection System</h1>
+        <p class="app-subtitle">Real-Time Facial Expression Analysis</p>
+        <div class="header-status" id="header-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Camera Off</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Message Banner -->
+    <div class="message-banner" id="message-banner">
+      <span id="dynamic-message">👋 Welcome! Start the camera to begin detection.</span>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+
+      <!-- LEFT COLUMN: Emotion + Stress Cards -->
+      <aside class="side-panel left-panel">
+
+        <!-- Emotion Card -->
+        <div class="info-card emotion-card glass-card" id="emotion-card">
+          <div class="card-header">
+            <span class="card-icon">😶</span>
+            <h3>Detected Emotion</h3>
+          </div>
+          <div class="emotion-display">
+            <div class="emotion-emoji" id="emotion-emoji">❓</div>
+            <div class="emotion-label" id="emotion-label">Waiting…</div>
+            <div class="confidence-badge" id="confidence-badge">-- %</div>
+          </div>
+          <div class="emotion-bars" id="emotion-bars">
+            <!-- dynamically rendered -->
+          </div>
+        </div>
+
+        <!-- Stress Level Card -->
+        <div class="info-card stress-card glass-card" id="stress-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <h3>Stress Level</h3>
+          </div>
+          <div class="stress-display">
+            <div class="stress-label" id="stress-label">Undetected</div>
+            <div class="stress-meter">
+              <div class="stress-fill" id="stress-fill"></div>
+              <div class="stress-markers">
+                <span>Low</span><span>Mid</span><span>High</span><span>Very High</span>
+              </div>
+            </div>
+            <div class="stress-percent" id="stress-percent">0%</div>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- CENTER: Webcam Feed -->
+      <section class="camera-section" id="camera-card">
+        <div class="camera-wrapper" id="camera-wrapper">
+          <video id="webcam" autoplay muted playsinline></video>
+          <canvas id="face-canvas"></canvas>
+          <div class="camera-overlay" id="camera-overlay">
+            <div class="camera-placeholder">
+              <div class="cam-icon">📷</div>
+              <p>Camera Not Active</p>
+              <p class="cam-hint">Click "Start Camera" to begin</p>
+            </div>
+          </div>
+          <div class="scan-line" id="scan-line"></div>
+          <div class="face-indicator" id="face-indicator">
+            <div class="face-box" id="face-box"></div>
+          </div>
+        </div>
+
+        <!-- Camera Controls -->
+        <div class="camera-controls">
+          <button id="toggle-camera-btn" class="btn btn-primary btn-lg" onclick="toggleCamera()">
+            <span class="btn-icon">▶</span> Start Camera
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Controls + History -->
+      <aside class="side-panel right-panel">
+
+        <!-- Physics Controls Card -->
+        <div class="info-card control-card glass-card" id="control-card">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <h3>Physics Mode</h3>
+          </div>
+          <p class="control-desc">Unleash chaos and watch all UI elements fall with real physics!</p>
+          <button id="gravity-btn" class="btn btn-gradient btn-full" onclick="toggleAntiGravity()">
+            🌌 Activate Anti-Gravity Mode
+          </button>
+          <button id="reset-btn" class="btn btn-ghost btn-full hidden" onclick="resetLayout()">
+            🔄 Reset Layout
+          </button>
+          <div class="gravity-hint" id="gravity-hint">
+            Drag &amp; throw elements after activation!
+          </div>
+        </div>
+
+        <!-- Emotion History Card -->
+        <div class="info-card history-card glass-card" id="history-card">
+          <div class="card-header">
+            <span class="card-icon">📈</span>
+            <h3>Recent Detections</h3>
+          </div>
+          <ul class="history-list" id="history-list">
+            <li class="history-empty">No detections yet…</li>
+          </ul>
+        </div>
+
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer" id="footer-card">
+      <span>🛡️ No data is stored – Ethical AI System</span>
+      <span class="footer-sep">·</span>
+      <span>Powered by Face-API.js &amp; Matter.js</span>
+      <span class="footer-sep">·</span>
+      <span>© 2025 AI Emotion Lab</span>
+    </footer>
+
+  </div><!-- /#app-container -->
+
+  <!-- Physics Canvas (hidden overlay during anti-gravity) -->
+  <canvas id="physics-canvas"></canvas>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <!-- Matter.js Physics Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <!-- face-api.js for real face detection (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
